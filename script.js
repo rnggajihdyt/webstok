@@ -40,6 +40,9 @@
         if (u2 && u2.toLowerCase() !== u1.toLowerCase()) return a + ' ' + u1.toUpperCase() + ' – ' + b + ' ' + u2.toUpperCase();
         return a + '–' + b + ' ' + u1.toUpperCase();
       })
+      .replace(/(\d+(?:[.,]\d+)?)\s*[-–—~]\s*(\d+(?:[.,]\d+)?)\s*([A-Za-z]+)/g, function (m, a, b, u) {
+        return a + '–' + b + ' ' + u.toUpperCase();
+      })
       .replace(/\s{2,}/g, ' ')
       .trim();
   }
@@ -98,7 +101,7 @@
     wrap.querySelector('.stock-card-name').textContent = p.name || '—';
     var extra = wrap.querySelector('.stock-extra');
     var areas = [];
-    (p.desc || '').replace(/(?:^|\n)\s*[~\-]?\s*AREA\s*([1-4])\s*[:=]\s*([^\n]+)/gi, function (m, n, v) {
+    (p.desc || '').replace(/(?:^|\n)[^\n]*?\bAREA\s*([1-4])\s*[:=]\s*([^\n]+)/gi, function (m, n, v) {
       areas.push([n, v.trim()]);
       return m;
     });
