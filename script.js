@@ -90,13 +90,6 @@
     if (!p.ready) num.classList.add('is-zero');
     wrap.querySelector('.stock-card-name').textContent = p.name || '—';
     var extra = wrap.querySelector('.stock-extra');
-    [['Provider', p.provider || '—'], ['Kode', p.code]].forEach(function (r) {
-      var line = document.createElement('span');
-      var b = document.createElement('b');
-      b.textContent = r[0] + ': ';
-      line.append(b, document.createTextNode(r[1]));
-      extra.append(line);
-    });
     var areas = [];
     (p.desc || '').replace(/(?:^|\n)\s*[~\-]?\s*AREA\s*([1-4])\s*[:=]\s*([^\n]+)/gi, function (m, n, v) {
       areas.push([n, v.trim()]);
@@ -204,7 +197,7 @@
           if (!pre) return;
           var stok = Number(p.stok) || 0;
           items.push({
-            code: code, name: p.nama_produk, provider: p.provider, desc: p.deskripsi || "",
+            code: code, name: p.nama_produk, desc: p.deskripsi || "",
             stok: stok, ready: stok > 0, prefix: pre
           });
         });
