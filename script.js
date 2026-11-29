@@ -200,7 +200,8 @@
         items = [];
         raw.forEach(function (p) {
           var code = String(p.kode_produk || '').toUpperCase();
-          var pre = prefixOf(code);
+          var type = String(p.type || '').toUpperCase();
+          var pre = PREFIXES.indexOf(type) !== -1 ? type : prefixOf(code);
           if (!pre) return;
           var stok = Number(p.stok) || 0;
           items.push({
