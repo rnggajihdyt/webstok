@@ -142,7 +142,7 @@
   function render() {
     var ready = items.filter(function (p) { return p.ready; });
     var habis = items.filter(function (p) { return !p.ready; });
-    var totalStok = ready.reduce(function (s, p) { return s + p.stok; }, 0);
+    var totalStok = ready.reduce(function (s, p) { return s + (p.stok === 9999 ? 0 : p.stok); }, 0);
     totalEl.textContent = new Intl.NumberFormat('id-ID').format(totalStok);
     readyEl.textContent = String(ready.length);
     habisEl.textContent = String(habis.length);
