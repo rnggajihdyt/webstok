@@ -107,7 +107,7 @@
       box.className = 'stock-area';
       var lbl = document.createElement('p');
       lbl.className = 'stock-area-label';
-      lbl.textContent = 'Sebaran kuota per area';
+      lbl.textContent = 'Jumlah kuota per area';
       box.append(lbl);
       areas.forEach(function (a) {
         var row = document.createElement('p');
@@ -206,10 +206,11 @@
           var stok = Number(p.stok) || 0;
           items.push({
             code: code, name: p.nama_produk, desc: p.deskripsi || "",
+            price: Number(p.harga_final) || 0,
             stok: stok, ready: stok > 0, prefix: pre
           });
         });
-        items.sort(function (a, b) { return b.stok - a.stok || a.code.localeCompare(b.code); });
+        items.sort(function (a, b) { return (a.price || Infinity) - (b.price || Infinity) || a.code.localeCompare(b.code); });
         var present = PREFIXES.filter(function (pre) { return items.some(function (p) { return p.prefix === pre; }); });
         cat.replaceChildren(new Option('Semua kategori', 'all'));
         present.forEach(function (pre) { cat.append(new Option(pre, pre)); });
