@@ -486,3 +486,5 @@ footer .mx-auto { max-width: 84rem; }
   .catalog-group-grid { gap: .5rem; }
   #katalog .stock-cta[data-v-401dec63] { min-height: 2.75rem; }
 }
+#katalog .stock-card-slot-num[data-v-401dec63].is-state { font-size: 1.375rem; letter-spacing: .02em; }
+@media (min-width: 640px) { #katalog .stock-card-slot-num[data-v-401dec63].is-state { font-size: 1.5rem; } }

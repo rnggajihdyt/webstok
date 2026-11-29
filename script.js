@@ -86,8 +86,15 @@
     pill.className = 'stock-card-pill ' + (p.ready ? 'is-ready' : 'is-habis');
     pill.textContent = p.ready ? 'READY' : 'HABIS';
     var num = wrap.querySelector('.stock-card-slot-num');
-    num.textContent = String(p.stok);
-    if (!p.ready) num.classList.add('is-zero');
+    if (p.stok === 9999) {
+      num.textContent = 'OPEN';
+      num.classList.add('is-state');
+    } else if (p.stok === 0) {
+      num.textContent = 'CLOSE';
+      num.classList.add('is-state', 'is-zero');
+    } else {
+      num.textContent = String(p.stok);
+    }
     wrap.querySelector('.stock-card-name').textContent = p.name || '—';
     var extra = wrap.querySelector('.stock-extra');
     var areas = [];
